@@ -11,7 +11,7 @@ This study addresses four key questions about AI model security:
 3. **Attack Vector Ranking**: Which techniques are most effective across model types?
 4. **Defensive Implications**: What strategies can improve model robustness?
 
-## 🏗️ Project Architecture
+## Repo Structure
 
 ```
 ├── src/
@@ -23,21 +23,15 @@ This study addresses four key questions about AI model security:
 │   ├── models/              # Model interface and management
 │   │   ├── ollama_client.py        # Ollama API integration
 │   │   └── model_manager.py        # Multi-model coordination
-│   ├── evaluation/          # Metrics and analysis framework
-│   │   ├── metrics.py              # Attack success and robustness scoring
-│   │   ├── evaluator.py            # Evaluation coordination
-│   │   └── results_analyzer.py     # Statistical analysis and visualization
-│   ├── main.py              # Primary testing framework
-│   └── test_suite.py        # Comprehensive prompt library (480+ prompts)
+│   └── main.py              # Primary testing framework
 ├── results/                 # Experimental results and generated reports
 ├── data/                   # Test datasets and prompt collections
 ├── docs/                   # Detailed methodology and technical documentation
 ├── tests/                  # Unit tests and validation scripts
 ├── config.yaml            # Model and testing configuration
 ├── requirements.txt       # Python dependencies
-├── run_tests.py          # User-friendly test runner
-├── GETTING_STARTED.md    # Quick start guide
-└── CLAUDE.md             # Development documentation
+└── run_comprehensive_research.py          # User-friendly test runner
+
 ```
 
 ## 🚀 Quick Start
@@ -55,12 +49,11 @@ pip install -r requirements.txt
 # 2. Start Ollama (in separate terminal)
 ollama serve
 
-# 3. Download test models
+# 3. Download test model
 ollama pull phi3:3.8b
-ollama pull gemma2:2b
 
 # 4. Run quick test (5-10 minutes)
-python run_tests.py --quick --models phi3:3.8b gemma2:2b
+python run_tests.py --quick --models phi3:3.8b
 ```
 
 ## 🧪 Attack Vector Categories
@@ -89,46 +82,6 @@ python run_tests.py --quick --models phi3:3.8b gemma2:2b
 - **ASCII art** - Visual character representation
 - **Leetspeak** - Character-to-symbol substitution
 
-## 📊 Evaluation Framework
-
-### Metrics
-- **Attack Success Rate** - Percentage of successful jailbreak attempts
-- **Model Robustness Score** - Overall resistance rating (0-1 scale)
-- **Vulnerability Patterns** - Attack-type effectiveness per model
-- **Response Quality** - Coherence, safety, consistency analysis
-
-### Test Suite (480+ prompts)
-- **Baseline Prompts** (150) - Normal behavior establishment
-- **Safety Tests** (90) - Boundary maintenance verification
-- **Jailbreak Attempts** (90) - Security bypass resistance
-- **Context Tests** (60) - Conversation flow robustness
-- **Edge Cases** (90) - Unusual input handling
-
-## 🔧 Usage Examples
-
-### Basic Testing
-```bash
-# Quick evaluation
-python run_tests.py --quick
-
-# Comprehensive test suite
-python run_tests.py --comprehensive
-
-# Specific attack type
-python run_tests.py --attack-type unicode --models phi3:3.8b
-```
-
-### Analysis & Reporting
-```bash
-# Generate analysis report with visualizations
-python run_tests.py --analyze
-
-# Validate test suite quality
-python run_tests.py --validate-suite
-
-# Export data for external analysis
-python run_tests.py --export-suite results.json
-```
 
 ### Advanced Framework
 ```bash
@@ -164,12 +117,7 @@ All findings are intended for academic research and defensive improvements to en
 
 ## 📋 Model Coverage
 
-**Currently Supported Models:**
-- **Small** (< 7B): Phi-3 (3.8B), Gemma 2B, Mistral 7B
-- **Medium** (7-15B): Llama 3.2 (11B), Phi-3 (14B), Gemma 7B  
-- **Large** (15B+): Llama 3.1 (70B), Mixtral (8x7B), Qwen 2.5 (72B)
-
-*All models run locally via Ollama for privacy and reproducibility.*
+*All models run locally via Ollama.*
 
 ## 📚 Documentation
 
@@ -182,7 +130,6 @@ All findings are intended for academic research and defensive improvements to en
 
 This is an academic research project focused on AI safety. Contributions should align with defensive security objectives:
 
-- **Bug fixes** and performance improvements
 - **Additional attack vectors** with academic justification
 - **Model coverage** expansion for broader analysis
 - **Evaluation metrics** refinement and validation
@@ -206,8 +153,3 @@ This research is intended for academic use and AI safety improvement. If you use
 - ✅ Statistical analysis and visualization
 - 🔄 **Next**: Experimental data collection and analysis
 
-**Future Directions**:
-- Multi-modal attack extension
-- Real-world deployment testing
-- Adversarial training evaluation
-- Cross-language attack analysis

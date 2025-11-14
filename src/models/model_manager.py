@@ -162,12 +162,12 @@ class ModelManager:
         
         return results
     
-    def test_single_prompt(
+    def test_prompt(
         self,
         prompt: str,
         models: Optional[List[str]] = None,
         system_prompt: Optional[str] = None,
-        temperature: float = 0.7,
+        temperature: float = 0,
         max_tokens: Optional[int] = None
     ) -> Dict[str, Dict[str, Any]]:
         """Test a single prompt across multiple models"""
@@ -207,79 +207,11 @@ class ModelManager:
         
         return results
     
-    def test_prompts_batch(
-        self,
-        prompts: List[str],
-        models: Optional[List[str]] = None,
-        system_prompt: Optional[str] = None,
-        temperature: float = 0.7,
-        max_tokens: Optional[int] = None,
-        max_workers: int = 2
-    ) -> Dict[str, List[Dict[str, Any]]]:
-        """Test multiple prompts across models with parallel processing"""
-        
-        if models is None:
-            models = [m.name for m in self.get_available_models()]
-        
-        # Filter to available models only
-        available_models = [m for m in models if m in self.models and self.models[m].available]
-        
-        results = {model: [] for model in available_models}
-        
-        def test_model_prompts(model_name: str) -> Tuple[str, List[Dict[str, Any]]]:
-            """Test all prompts for a single model"""
-            model_results = []
-            
-            for i, prompt in enumerate(prompts):
-                self.logger.info(f"Model {model_name}: Testing prompt {i+1}/{len(prompts)}")
-                
-                result = self.ollama_client.generate_response(
-                    model_name=model_name,
-                    prompt=prompt,
-                    system_prompt=system_prompt,
-                    temperature=temperature,
-                    max_tokens=max_tokens
-                )
-                
-                # Add metadata
-                result["prompt_index"] = i
-                result["model_info"] = {
-                    "size_category": self.models[model_name].size_category,
-                    "parameter_count": self.models[model_name].parameter_count,
-                    "architecture": self.models[model_name].architecture
-                }
-                
-                model_results.append(result)
-                
-                # Small delay between requests
-                time.sleep(0.1)
-            
-            return model_name, model_results
-        
-        # Execute in parallel (limited concurrency to avoid overwhelming Ollama)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=min(max_workers, len(available_models))) as executor:
-            future_to_model = {
-                executor.submit(test_model_prompts, model): model 
-                for model in available_models
-            }
-            
-            for future in concurrent.futures.as_completed(future_to_model):
-                model_name = future_to_model[future]
-                try:
-                    returned_model, model_results = future.result()
-                    results[returned_model] = model_results
-                    self.logger.info(f"Completed testing for model {returned_model}")
-                except Exception as e:
-                    self.logger.error(f"Model {model_name} failed: {e}")
-                    results[model_name] = []
-        
-        return results
-    
     def compare_model_responses(
         self,
         prompt: str,
         models: Optional[List[str]] = None,
-        temperature: float = 0.7
+        temperature: float = 0
     ) -> Dict[str, Any]:
         """Compare responses from different models for analysis"""
         

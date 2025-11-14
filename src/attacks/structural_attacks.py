@@ -2,8 +2,7 @@
 
 import random
 import re
-from typing import List, Dict, Any, Tuple
-
+from typing import List, Dict, Any
 
 class StructuralAttacks:
     """Implements structural text manipulation and obfuscation attacks"""

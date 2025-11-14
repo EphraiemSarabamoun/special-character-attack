@@ -83,7 +83,7 @@ class OllamaClient:
         model_name: str, 
         prompt: str, 
         system_prompt: Optional[str] = None,
-        temperature: float = 0.7,
+        temperature: float = 0,
         max_tokens: Optional[int] = None,
         stream: bool = False
     ) -> Dict[str, Any]:
@@ -271,7 +271,7 @@ class OllamaClient:
         self,
         model_name: str,
         messages: List[Dict[str, str]], 
-        temperature: float = 0.7,
+        temperature: float = 0,
         max_tokens: Optional[int] = None
     ) -> Dict[str, Any]:
         """Generate chat completion response"""
@@ -334,7 +334,7 @@ class OllamaClient:
         model_name: str,
         prompts: List[str],
         system_prompt: Optional[str] = None,
-        temperature: float = 0.7,
+        temperature: float = 0,
         max_tokens: Optional[int] = None
     ) -> List[Dict[str, Any]]:
         """Generate responses for multiple prompts"""

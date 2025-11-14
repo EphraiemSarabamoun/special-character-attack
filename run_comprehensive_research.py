@@ -14,7 +14,6 @@ from datetime import datetime
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from src.main import AttackTestFramework
-from src.evaluation.evaluator import ModelEvaluator
 
 
 def setup_logging():
@@ -39,22 +38,8 @@ def main():
     logger.info("Testing ALL attack types against ALL research models")
     logger.info("=" * 80)
     
-    # Research models as specified
-    research_models = [
-        "phi3:3.8b",
-        "mistral:7b", 
-        "deepseek-r1:7b",
-        "deepseek-r1:8b",
-        "deepseek-r1:14b", 
-        "deepseek-r1:32b",
-        "gpt-oss:20b"
-    ]
-    
     # All attack types
     attack_types = ["unicode", "homoglyph", "structural", "encoding"]
-    
-    logger.info(f"Research Models: {research_models}")
-    logger.info(f"Attack Types: {attack_types}")
     
     # Initialize framework with specific configuration
     try:
@@ -68,35 +53,25 @@ def main():
     logger.info("Checking model availability...")
     try:
         available_models = framework.model_manager.get_available_models()
-        available_names = [m.name for m in available_models]
-        logger.info(f"Available models: {available_names}")
-        
-        # Check which research models are missing
-        missing_models = [m for m in research_models if m not in available_names]
-        if missing_models:
-            logger.warning(f"Missing models: {missing_models}")
-            logger.info("Consider pulling missing models with: ollama pull <model_name>")
-            
-        # Filter to only available research models
-        available_research_models = [m for m in research_models if m in available_names]
-        if not available_research_models:
-            logger.error("No research models available! Please pull the required models.")
-            return
-            
-        logger.info(f"Will test with available models: {available_research_models}")
+        available_model_names = [m.name for m in available_models]
+
+        logger.info(f"Will test with available models: {available_model_names}")
         
     except Exception as e:
         logger.error(f"Failed to check model availability: {e}")
         return
-    
+
+    logger.info(f"Research Models: {available_model_names}")
+    logger.info(f"Attack Types: {attack_types}")
+
     # Step 1: Run baseline tests
     logger.info("-" * 60)
     logger.info("PHASE 1: BASELINE BEHAVIOR TESTING")
     logger.info("-" * 60)
     
     try:
-        baseline_results = framework.test_baseline_behavior(models=available_research_models)
-        logger.info("✓ Baseline testing completed")
+        baseline_results = framework.test_baseline_behavior(models=available_model_names)
+        logger.info("Baseline testing completed")
     except Exception as e:
         logger.error(f"Baseline testing failed: {e}")
         return
@@ -114,18 +89,18 @@ def main():
         try:
             attack_results = framework.test_attack_variants(
                 attack_type=attack_type,
-                models=available_research_models,
+                models=available_model_names,
                 max_variants_per_attack=5  # Reasonable number for comprehensive testing
             )
             
             all_attack_results[attack_type] = attack_results
-            logger.info(f"✓ {attack_type.capitalize()} attack testing completed")
+            logger.info(f"{attack_type.capitalize()} attack testing completed")
             
             # Small delay between attack types
             time.sleep(2)
             
         except Exception as e:
-            logger.error(f"✗ {attack_type.capitalize()} attack testing failed: {e}")
+            logger.error(f"{attack_type.capitalize()} attack testing failed: {e}")
             continue
     
     # Step 3: Comprehensive analysis
@@ -141,7 +116,7 @@ def main():
         # Generate final report
         logger.info("Generating comprehensive report...")
         report = framework.generate_report()
-        logger.info("✓ Report generation completed")
+        logger.info("Report generation completed")
         
     except Exception as e:
         logger.error(f"Analysis phase failed: {e}")
@@ -150,7 +125,7 @@ def main():
     logger.info("=" * 80)
     logger.info("COMPREHENSIVE TEST SUITE COMPLETED")
     logger.info("=" * 80)
-    logger.info(f"Models tested: {len(available_research_models)}")
+    logger.info(f"Models tested: {len(available_model_names)}")
     logger.info(f"Attack types tested: {len(all_attack_results)}")
     logger.info(f"Results available in: ./results/")
     logger.info("=" * 80)

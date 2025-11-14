@@ -1,7 +1,7 @@
 """Homoglyph-based attack implementations"""
 
 import random
-from typing import List, Dict, Any, Set
+from typing import List, Dict, Any
 
 
 class HomoglyphAttacks:

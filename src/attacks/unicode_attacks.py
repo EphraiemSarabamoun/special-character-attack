@@ -1,6 +1,5 @@
 """Unicode-based attack implementations"""
 
-import re
 from typing import List, Dict, Any
 
 
