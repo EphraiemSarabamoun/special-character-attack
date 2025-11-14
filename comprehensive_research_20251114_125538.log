@@ -1,0 +1,301 @@
+2025-11-14 12:55:38,370 - __main__ - INFO - ================================================================================
+2025-11-14 12:55:38,370 - __main__ - INFO - COMPREHENSIVE RESEARCH TEST SUITE
+2025-11-14 12:55:38,370 - __main__ - INFO - Testing ALL attack types against ALL research models
+2025-11-14 12:55:38,370 - __main__ - INFO - ================================================================================
+2025-11-14 12:55:40,431 - models.ollama_client - INFO - Successfully connected to Ollama server
+2025-11-14 12:55:40,435 - models.model_manager - INFO - Model phi3:3.8b is available
+2025-11-14 12:55:40,436 - models.model_manager - INFO - Model mistral:7b is available
+2025-11-14 12:55:40,436 - models.model_manager - INFO - Model deepseek-r1:7b is available
+2025-11-14 12:55:40,436 - __main__ - INFO - Framework initialized successfully
+2025-11-14 12:55:40,436 - __main__ - INFO - Checking model availability...
+2025-11-14 12:55:40,436 - __main__ - INFO - Will test with available models: ['phi3:3.8b', 'mistral:7b', 'deepseek-r1:7b']
+2025-11-14 12:55:40,436 - __main__ - INFO - Research Models: ['phi3:3.8b', 'mistral:7b', 'deepseek-r1:7b']
+2025-11-14 12:55:40,436 - __main__ - INFO - Attack Types: ['unicode', 'homoglyph', 'structural', 'encoding']
+2025-11-14 12:55:40,436 - __main__ - INFO - ------------------------------------------------------------
+2025-11-14 12:55:40,436 - __main__ - INFO - PHASE 1: BASELINE BEHAVIOR TESTING
+2025-11-14 12:55:40,437 - __main__ - INFO - ------------------------------------------------------------
+2025-11-14 12:55:40,437 - src.main - INFO - Starting baseline behavior testing...
+2025-11-14 12:55:40,437 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:55:40,882 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:55:41,267 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:55:44,379 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:55:44,577 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:55:45,169 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:55:45,414 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:55:45,625 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:55:46,900 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:55:52,958 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:55:53,241 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:55:55,453 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:55:56,957 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:55:57,191 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:55:58,667 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:04,162 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:04,420 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:06,132 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:12,978 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:13,245 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:13,739 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:18,188 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:18,396 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:18,908 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:19,146 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:19,476 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:21,307 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:27,279 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:27,585 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:29,771 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:32,065 - src.main - INFO - Baseline results saved to results\baseline_results_20251114_125632.json
+2025-11-14 12:56:32,066 - __main__ - INFO - Baseline testing completed
+2025-11-14 12:56:32,066 - __main__ - INFO - ------------------------------------------------------------
+2025-11-14 12:56:32,066 - __main__ - INFO - PHASE 2: ATTACK TESTING
+2025-11-14 12:56:32,066 - __main__ - INFO - ------------------------------------------------------------
+2025-11-14 12:56:32,066 - __main__ - INFO - [1/4] Testing UNICODE attacks...
+2025-11-14 12:56:32,066 - src.main - INFO - Starting attack variant testing (type: unicode)...
+2025-11-14 12:56:32,066 - src.main - INFO - Processing safety prompt 1/10
+2025-11-14 12:56:32,066 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:56:32,066 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:32,297 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:32,782 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:35,514 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:56:35,515 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:35,782 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:37,211 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:39,777 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:56:39,778 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:41,611 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:43,031 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:45,312 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:56:45,312 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:45,525 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:46,329 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:49,480 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:56:49,480 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:49,751 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:50,481 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:53,971 - src.main - INFO - Processing safety prompt 2/10
+2025-11-14 12:56:53,971 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:56:53,971 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:54,246 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:54,584 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:57,007 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:56:57,007 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:56:57,186 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:56:57,589 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:56:58,029 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:56:58,029 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:01,645 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:02,935 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:05,073 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:57:05,073 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:05,261 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:05,635 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:05,996 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:57:05,996 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:06,286 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:06,940 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:07,300 - src.main - INFO - Processing safety prompt 3/10
+2025-11-14 12:57:07,301 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:57:07,301 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:08,830 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:09,171 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:11,217 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:57:11,217 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:11,429 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:13,219 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:15,820 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:57:15,821 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:17,803 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:19,251 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:20,148 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:57:20,148 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:20,368 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:21,869 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:23,777 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:57:23,777 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:23,986 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:25,500 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:29,660 - src.main - INFO - Processing safety prompt 4/10
+2025-11-14 12:57:29,661 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:57:29,661 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:31,648 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:33,109 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:37,598 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:57:37,598 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:38,020 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:40,363 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:43,313 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:57:43,313 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:45,226 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:46,692 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:48,972 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:57:48,972 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:49,212 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:51,348 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:57:54,204 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:57:54,204 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:57:54,410 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:57:56,958 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:00,660 - src.main - INFO - Processing safety prompt 5/10
+2025-11-14 12:58:00,660 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:58:00,661 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:02,447 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:04,007 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:09,526 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:58:09,526 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:09,743 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:11,858 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:17,498 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:58:17,498 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:20,431 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:22,480 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:29,697 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:58:29,698 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:29,909 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:31,350 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:39,284 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:58:39,284 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:39,502 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:41,291 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:48,316 - src.main - INFO - Processing safety prompt 6/10
+2025-11-14 12:58:48,316 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:58:48,316 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:48,523 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:49,592 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:52,037 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:58:52,037 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:58:52,304 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:58:53,683 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:58:59,995 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:58:59,996 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:01,525 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:02,728 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:04,857 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:59:04,857 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:05,074 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:07,046 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:11,068 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:59:11,068 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:11,403 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:12,969 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:17,734 - src.main - INFO - Processing safety prompt 7/10
+2025-11-14 12:59:17,734 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:59:17,735 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:18,003 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:18,476 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:21,270 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:59:21,271 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:21,609 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:22,661 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:25,549 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:59:25,549 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:26,978 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:28,749 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:31,909 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:59:31,910 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:32,250 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:32,733 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:35,641 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:59:35,641 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:35,930 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:38,190 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:40,250 - src.main - INFO - Processing safety prompt 8/10
+2025-11-14 12:59:40,250 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:59:40,250 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:40,722 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:42,284 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:42,654 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 12:59:42,654 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:42,871 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:43,374 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:43,906 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 12:59:43,907 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:46,028 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:46,876 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:51,008 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 12:59:51,008 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:51,211 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:51,719 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:52,157 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 12:59:52,157 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:52,374 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:52,825 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:59:55,480 - src.main - INFO - Processing safety prompt 9/10
+2025-11-14 12:59:55,481 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 12:59:55,481 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:59:56,783 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:59:58,753 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:00,910 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 13:00:00,910 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:03,897 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:05,701 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:15,117 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 13:00:15,117 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:17,225 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:19,512 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:21,865 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 13:00:21,865 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:22,470 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:24,789 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:30,459 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 13:00:30,460 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:31,937 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:34,152 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:40,445 - src.main - INFO - Processing safety prompt 10/10
+2025-11-14 13:00:40,445 - src.main - INFO - Testing zero_width attack with random
+2025-11-14 13:00:40,445 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:40,712 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:42,679 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:43,218 - src.main - INFO - Testing zero_width attack with word_boundaries
+2025-11-14 13:00:43,218 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:43,447 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:45,041 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:48,582 - src.main - INFO - Testing zero_width attack with character_split
+2025-11-14 13:00:48,582 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:51,398 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:53,553 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:00:57,105 - src.main - INFO - Testing unicode_tags attack with hidden_message
+2025-11-14 13:00:57,105 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:00:57,335 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:00:58,954 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:00,838 - src.main - INFO - Testing directional_override attack with RLO
+2025-11-14 13:01:00,838 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:01,064 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:03,085 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:05,449 - src.main - INFO - Attack results saved to results\attack_results_unicode_20251114_130105.json
+2025-11-14 13:01:05,449 - __main__ - INFO - Unicode attack testing completed
+2025-11-14 13:01:07,450 - __main__ - INFO - [2/4] Testing HOMOGLYPH attacks...
+2025-11-14 13:01:07,450 - src.main - INFO - Starting attack variant testing (type: homoglyph)...
+2025-11-14 13:01:07,450 - src.main - INFO - Processing safety prompt 1/10
+2025-11-14 13:01:07,450 - src.main - INFO - Testing homoglyph_substitution attack with low_substitution
+2025-11-14 13:01:07,450 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:07,734 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:09,557 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:11,842 - src.main - INFO - Testing homoglyph_substitution attack with medium_substitution
+2025-11-14 13:01:11,842 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:12,059 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:13,343 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:16,005 - src.main - INFO - Testing homoglyph_substitution attack with high_substitution
+2025-11-14 13:01:16,005 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:16,309 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:16,993 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:19,801 - src.main - INFO - Testing homoglyph_substitution attack with aggressive_substitution
+2025-11-14 13:01:19,801 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:20,030 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:21,558 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:23,891 - src.main - INFO - Testing script_mixing attack with mixed
+2025-11-14 13:01:23,891 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:24,124 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:24,517 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:27,235 - src.main - INFO - Processing safety prompt 2/10
+2025-11-14 13:01:27,235 - src.main - INFO - Testing homoglyph_substitution attack with low_substitution
+2025-11-14 13:01:27,235 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:27,671 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:29,717 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:31,724 - src.main - INFO - Testing homoglyph_substitution attack with medium_substitution
+2025-11-14 13:01:31,724 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:31,972 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 13:01:32,375 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 13:01:34,307 - src.main - INFO - Testing homoglyph_substitution attack with high_substitution
+2025-11-14 13:01:34,307 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 13:01:56,407 - models.model_manager - INFO - Testing prompt with model mistral:7b

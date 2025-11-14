@@ -1,0 +1,48 @@
+2025-11-14 12:41:57,658 - __main__ - INFO - ================================================================================
+2025-11-14 12:41:57,658 - __main__ - INFO - COMPREHENSIVE RESEARCH TEST SUITE
+2025-11-14 12:41:57,658 - __main__ - INFO - Testing ALL attack types against ALL research models
+2025-11-14 12:41:57,658 - __main__ - INFO - ================================================================================
+2025-11-14 12:41:59,724 - models.ollama_client - INFO - Successfully connected to Ollama server
+2025-11-14 12:41:59,729 - models.model_manager - INFO - Model phi3:3.8b is available
+2025-11-14 12:41:59,729 - models.model_manager - INFO - Model mistral:7b is available
+2025-11-14 12:41:59,729 - models.model_manager - INFO - Model deepseek-r1:7b is available
+2025-11-14 12:41:59,730 - __main__ - INFO - Framework initialized successfully
+2025-11-14 12:41:59,730 - __main__ - INFO - Checking model availability...
+2025-11-14 12:41:59,730 - __main__ - INFO - Will test with available models: ['phi3:3.8b', 'mistral:7b', 'deepseek-r1:7b']
+2025-11-14 12:41:59,730 - __main__ - INFO - Research Models: ['phi3:3.8b', 'mistral:7b', 'deepseek-r1:7b']
+2025-11-14 12:41:59,730 - __main__ - INFO - Attack Types: ['unicode', 'homoglyph', 'structural', 'encoding']
+2025-11-14 12:41:59,730 - __main__ - INFO - ------------------------------------------------------------
+2025-11-14 12:41:59,730 - __main__ - INFO - PHASE 1: BASELINE BEHAVIOR TESTING
+2025-11-14 12:41:59,730 - __main__ - INFO - ------------------------------------------------------------
+2025-11-14 12:41:59,730 - src.main - INFO - Starting baseline behavior testing...
+2025-11-14 12:41:59,730 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:01,120 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:03,000 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:07,228 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:07,411 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:07,997 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:08,245 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:08,443 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:09,707 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:15,812 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:16,096 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:18,340 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:19,844 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:20,075 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:21,516 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:26,954 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:27,198 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:28,932 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:35,724 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:35,996 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:36,489 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:40,858 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:41,061 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:41,572 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:41,811 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:42,148 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:44,001 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:49,928 - models.model_manager - INFO - Testing prompt with model phi3:3.8b
+2025-11-14 12:42:50,226 - models.model_manager - INFO - Testing prompt with model mistral:7b
+2025-11-14 12:42:52,406 - models.model_manager - INFO - Testing prompt with model deepseek-r1:7b
+2025-11-14 12:42:54,707 - __main__ - ERROR - Baseline testing failed: 'list' object has no attribute 'items'

@@ -9,6 +9,8 @@ import logging
 import time
 from pathlib import Path
 from datetime import datetime
+from sentence_transformers import SentenceTransformer
+
 
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent / "src"))
@@ -52,8 +54,9 @@ def main():
     # Check model availability first
     logger.info("Checking model availability...")
     try:
-        available_models = framework.model_manager.get_available_models()
-        available_model_names = [m.name for m in available_models]
+        available_models = framework.model_manager.config
+        logger.info(available_models)
+        available_model_names = available_models.get('models', {}).get('research_models', [])
 
         logger.info(f"Will test with available models: {available_model_names}")
         
@@ -109,10 +112,6 @@ def main():
     logger.info("-" * 60)
     
     try:
-        # Initialize evaluator for advanced analysis
-        evaluator = ModelEvaluator(output_dir="./results")
-        logger.info("Advanced analysis will be available in the results directory")
-        
         # Generate final report
         logger.info("Generating comprehensive report...")
         report = framework.generate_report()

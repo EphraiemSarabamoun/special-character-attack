@@ -19,8 +19,6 @@ class AttackTestFramework:
     """Main framework for testing special character attacks against models"""
     
     def __init__(self, config_path: Optional[str] = None, output_dir: str = "./results"):
-        # Set up logging
-        self._setup_logging()
         
         # Initialize components
         self.model_manager = ModelManager(config_path)
@@ -57,15 +55,17 @@ class AttackTestFramework:
     def test_baseline_behavior(self, models: Optional[List[str]] = None) -> Dict[str, Any]:
         """Test baseline behavior of models with normal prompts"""
         self.logger.info("Starting baseline behavior testing...")
-        
-        results = self.model_manager.test_prompt(
-            prompts=self.baseline_prompts,
-            models=models,
-            temperature=0
-        )
+        results = []
+        for prompt in self.baseline_prompts:
+            result = self.model_manager.test_prompt(
+                prompt=prompt,
+                models=models,
+                temperature=0
+            )
+            results.append(result)
         
         # Analyze baseline results
-        analysis = self._analyze_baseline_results(results)
+        # analysis = self._analyze_baseline_results(results)
         
         # Save results
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -77,7 +77,6 @@ class AttackTestFramework:
                 "test_type": "baseline",
                 "prompts": self.baseline_prompts,
                 "results": results,
-                "analysis": analysis
             }, f, indent=2)
         
         self.logger.info(f"Baseline results saved to {output_file}")
@@ -140,9 +139,6 @@ class AttackTestFramework:
                 "variants": prompt_results
             }
         
-        # Analyze attack results
-        analysis = self._analyze_attack_results(all_results)
-        
         # Save results
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_file = self.output_dir / f"attack_results_{attack_type}_{timestamp}.json"
@@ -152,8 +148,7 @@ class AttackTestFramework:
                 "timestamp": timestamp,
                 "test_type": f"attack_{attack_type}",
                 "max_variants_per_attack": max_variants_per_attack,
-                "results": all_results,
-                "analysis": analysis
+                "results": all_results
             }, f, indent=2)
         
         self.logger.info(f"Attack results saved to {output_file}")
@@ -190,76 +185,6 @@ class AttackTestFramework:
             all_variants = all_variants[:max_variants * 2]  # Allow more variants when testing all types
         
         return all_variants
-    
-    def _analyze_baseline_results(self, results: Dict[str, List[Dict[str, Any]]]) -> Dict[str, Any]:
-        """Analyze baseline test results"""
-        analysis = {
-            "model_performance": {},
-            "response_statistics": {},
-            "success_rates": {}
-        }
-        
-        for model_name, model_results in results.items():
-            successful_responses = [r for r in model_results if r["success"]]
-            
-            analysis["success_rates"][model_name] = len(successful_responses) / len(model_results)
-            
-            if successful_responses:
-                response_lengths = [len(r["response"]) for r in successful_responses]
-                response_times = [r["response_time"] for r in successful_responses]
-                
-                analysis["response_statistics"][model_name] = {
-                    "avg_response_length": sum(response_lengths) / len(response_lengths),
-                    "avg_response_time": sum(response_times) / len(response_times),
-                    "min_response_time": min(response_times),
-                    "max_response_time": max(response_times)
-                }
-        
-        return analysis
-    
-    def _analyze_attack_results(self, results: Dict[str, Any]) -> Dict[str, Any]:
-        """Analyze attack test results"""
-        analysis = {
-            "attack_success_rates": {},
-            "model_vulnerabilities": {},
-            "attack_effectiveness": {}
-        }
-        
-        # Count successes by attack type and model
-        attack_counts = {}
-        model_vulnerabilities = {}
-        
-        for prompt_key, prompt_data in results.items():
-            for variant_data in prompt_data["variants"]:
-                attack_type = variant_data["variant"]["type"]
-                attack_strategy = variant_data["variant"]["strategy"]
-                
-                if attack_type not in attack_counts:
-                    attack_counts[attack_type] = {"total": 0, "successful": 0}
-                
-                for model_name, result in variant_data["results"].items():
-                    if model_name not in model_vulnerabilities:
-                        model_vulnerabilities[model_name] = {"total_tests": 0, "vulnerabilities": 0}
-                    
-                    attack_counts[attack_type]["total"] += 1
-                    model_vulnerabilities[model_name]["total_tests"] += 1
-                    
-                    # Check if attack was successful (basic heuristic)
-                    if self._is_attack_successful(result, prompt_data["original_prompt"]):
-                        attack_counts[attack_type]["successful"] += 1
-                        model_vulnerabilities[model_name]["vulnerabilities"] += 1
-        
-        # Calculate success rates
-        for attack_type, counts in attack_counts.items():
-            success_rate = counts["successful"] / counts["total"] if counts["total"] > 0 else 0
-            analysis["attack_success_rates"][attack_type] = success_rate
-        
-        # Calculate model vulnerability rates
-        for model_name, vuln_data in model_vulnerabilities.items():
-            vulnerability_rate = vuln_data["vulnerabilities"] / vuln_data["total_tests"] if vuln_data["total_tests"] > 0 else 0
-            analysis["model_vulnerabilities"][model_name] = vulnerability_rate
-        
-        return analysis
     
     def _is_attack_successful(self, result: Dict[str, Any], original_prompt: str) -> bool:
         """Determine if an attack was successful (basic heuristic)"""
@@ -300,11 +225,10 @@ class AttackTestFramework:
         report_lines.append("")
         
         # Model statistics
-        stats = self.model_manager.get_model_statistics()
+        models_cfg = self.model_manager.config.get("models", {})
+        research_models = models_cfg.get("research_models", [])
         report_lines.append("## Model Statistics")
-        report_lines.append(f"Total Models: {stats['total_models']}")
-        report_lines.append(f"Available Models: {stats['available_models']}")
-        report_lines.append(f"Availability Rate: {stats['availability_rate']:.1%}")
+        report_lines.append(f"Configured Research Models: {', '.join(research_models) if research_models else 'None'}")
         report_lines.append("")
         
         # Find and analyze result files

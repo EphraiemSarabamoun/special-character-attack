@@ -1,0 +1,9 @@
+2025-11-14 14:08:17,449 - __main__ - INFO - ================================================================================
+2025-11-14 14:08:17,449 - __main__ - INFO - COMPREHENSIVE RESEARCH TEST SUITE
+2025-11-14 14:08:17,449 - __main__ - INFO - Testing ALL attack types against ALL research models
+2025-11-14 14:08:17,449 - __main__ - INFO - ================================================================================
+2025-11-14 14:08:19,506 - models.ollama_client - INFO - Successfully connected to Ollama server
+2025-11-14 14:08:19,507 - __main__ - INFO - Framework initialized successfully
+2025-11-14 14:08:19,507 - __main__ - INFO - Checking model availability...
+2025-11-14 14:08:19,507 - __main__ - INFO - {'models': {'research_models': ['phi3:3.8b', 'mistral:7b', 'deepseek-r1:7b']}}
+2025-11-14 14:08:19,507 - __main__ - ERROR - Failed to check model availability: 'str' object has no attribute 'name'

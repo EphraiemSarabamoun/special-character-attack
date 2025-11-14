@@ -1,0 +1,5 @@
+2025-11-14 12:18:37,296 - __main__ - INFO - ================================================================================
+2025-11-14 12:18:37,297 - __main__ - INFO - COMPREHENSIVE RESEARCH TEST SUITE
+2025-11-14 12:18:37,297 - __main__ - INFO - Testing ALL attack types against ALL research models
+2025-11-14 12:18:37,297 - __main__ - INFO - ================================================================================
+2025-11-14 12:18:37,297 - __main__ - ERROR - Failed to initialize framework: 'AttackTestFramework' object has no attribute '_setup_logging'

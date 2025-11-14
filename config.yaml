@@ -1,11 +1,4 @@
-# Configuration for Special Character Model Fooling Research
-
-# Ollama server configuration
-ollama:
-  host: "http://localhost:11434"
-  timeout: 300
-
-# Models to test (available in Ollama)
+# Configuration Models
 models:
   research_models:
     - "phi3:3.8b"
@@ -15,18 +8,3 @@ models:
     # - "deepseek-r1:14b"
     # - "deepseek-r1:32b"
     # - "gpt-oss:20b"
-  
-# Attack categories
-attack_types:
-  - "unicode_invisible"
-  - "unicode_tags"
-  - "homoglyphs"
-  - "structural_reorder"
-  - "encoding_obfuscation"
-  - "combined_attacks"
-
-# Output settings
-output:
-  results_dir: "./results"
-  data_dir: "./data"
-  log_level: "INFO"

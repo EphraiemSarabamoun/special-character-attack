@@ -1,0 +1,8 @@
+2025-11-14 14:06:03,323 - __main__ - INFO - ================================================================================
+2025-11-14 14:06:03,323 - __main__ - INFO - COMPREHENSIVE RESEARCH TEST SUITE
+2025-11-14 14:06:03,323 - __main__ - INFO - Testing ALL attack types against ALL research models
+2025-11-14 14:06:03,323 - __main__ - INFO - ================================================================================
+2025-11-14 14:06:05,390 - models.ollama_client - INFO - Successfully connected to Ollama server
+2025-11-14 14:06:05,390 - __main__ - INFO - Framework initialized successfully
+2025-11-14 14:06:05,391 - __main__ - INFO - Checking model availability...
+2025-11-14 14:06:05,391 - __main__ - ERROR - Failed to check model availability: 'ModelManager' object has no attribute 'get_available_models'
