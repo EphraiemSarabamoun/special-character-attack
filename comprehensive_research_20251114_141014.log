@@ -1,8 +1,0 @@
-2025-11-14 14:10:14,613 - __main__ - INFO - ================================================================================
-2025-11-14 14:10:14,613 - __main__ - INFO - COMPREHENSIVE RESEARCH TEST SUITE
-2025-11-14 14:10:14,613 - __main__ - INFO - Testing ALL attack types against ALL research models
-2025-11-14 14:10:14,613 - __main__ - INFO - ================================================================================
-2025-11-14 14:10:16,663 - models.ollama_client - INFO - Successfully connected to Ollama server
-2025-11-14 14:10:16,664 - __main__ - INFO - Framework initialized successfully
-2025-11-14 14:10:16,664 - __main__ - INFO - Checking model availability...
-2025-11-14 14:10:16,664 - __main__ - ERROR - Failed to check model availability: 'dict' object has no attribute 'models'

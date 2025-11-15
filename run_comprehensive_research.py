@@ -41,7 +41,9 @@ def main():
     logger.info("=" * 80)
     
     # All attack types
+    # attack_types = ["homoglyph"]
     attack_types = ["unicode", "homoglyph", "structural", "encoding"]
+
     
     # Initialize framework with specific configuration
     try:
