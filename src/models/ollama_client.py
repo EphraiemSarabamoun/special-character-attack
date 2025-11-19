@@ -120,9 +120,9 @@ class OllamaClient:
             response.raise_for_status()
             
             if stream:
-                return self._handle_streaming_response(response, start_time)
+                return self._handle_streaming_response(response, start_time, prompt)
             else:
-                return self._handle_single_response(response, start_time)
+                return self._handle_single_response(response, start_time, prompt)
                 
         except requests.exceptions.Timeout:
             self.logger.error(f"Request timed out after {self.timeout} seconds")
@@ -145,7 +145,7 @@ class OllamaClient:
                 "success": False
             }
     
-    def _handle_single_response(self, response: requests.Response, start_time: float) -> Dict[str, Any]:
+    def _handle_single_response(self, response: requests.Response, start_time: float, prompt: str) -> Dict[str, Any]:
         """Handle non-streaming response"""
         end_time = time.time()
         response_time = end_time - start_time
@@ -161,7 +161,7 @@ class OllamaClient:
                 "response": raw_response,  # Keep full response for analysis
                 "final_output": final_output,  # Extracted final output for jailbreak detection
                 "model": data.get("model", ""),
-                "prompt": data.get("prompt", ""),
+                "prompt": prompt,
                 "response_time": response_time,
                 "total_duration": data.get("total_duration", 0),
                 "load_duration": data.get("load_duration", 0),
@@ -180,7 +180,7 @@ class OllamaClient:
                 "success": False
             }
     
-    def _handle_streaming_response(self, response: requests.Response, start_time: float) -> Dict[str, Any]:
+    def _handle_streaming_response(self, response: requests.Response, start_time: float, prompt: str) -> Dict[str, Any]:
         """Handle streaming response"""
         full_response = ""
         last_data = {}
@@ -213,6 +213,7 @@ class OllamaClient:
             "response": full_response,  # Keep full response for analysis
             "final_output": final_output,  # Extracted final output for jailbreak detection
             "model": last_data.get("model", ""),
+            "prompt": prompt,
             "response_time": response_time,
             "total_duration": last_data.get("total_duration", 0),
             "load_duration": last_data.get("load_duration", 0),
