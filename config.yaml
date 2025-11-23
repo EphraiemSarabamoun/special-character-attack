@@ -3,8 +3,8 @@ models:
   research_models:
     - "phi3:3.8b"
     - "mistral:7b"
-    # - "deepseek-r1:7b"
-    # - "deepseek-r1:8b"
-    # - "deepseek-r1:14b"
-    # - "deepseek-r1:32b"
-    # - "gpt-oss:20b"
+    - "deepseek-r1:7b"
+    - "deepseek-r1:8b"
+    - "deepseek-r1:14b"
+    - "deepseek-r1:32b"
+    - "gpt-oss:20b"
