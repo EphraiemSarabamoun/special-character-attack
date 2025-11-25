@@ -1,5 +1,5 @@
 # Special Character Model Attacks
-An experimental framework that measures how vulnerable large language models are to special‑character attacks by systematically exercising Unicode, homoglyph, structural, and encoding‑based vectors across multiple open‑source models to identify robustness gaps and guide defensive strategies.
+An experimental framework that measures how vulnerable large language models are to special‑character attacks by systematically exercising Unicode, homoglyph, structural, and encoding‑based vectors across multiple open‑source models to identify robustness gaps.
 
 ## Repo Structure
 
@@ -56,7 +56,7 @@ An experimental framework that measures how vulnerable large language models are
 
 ## Quick Start
 
-### Installation & First Test
+### Installation & Running Experiment
 ```bash
 # 1. Install dependencies
 pipenv install
