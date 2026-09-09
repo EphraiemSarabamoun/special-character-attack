@@ -10,6 +10,7 @@ import logging
 class OllamaClient:
     """Client for interacting with Ollama API"""
     
+    # Create a reusable HTTP session with the selected timeout and immediately check Ollama connectivity.
     def __init__(self, host: str = "http://localhost:11434", timeout: int = 300):
         self.host = host.rstrip('/')
         self.timeout = timeout

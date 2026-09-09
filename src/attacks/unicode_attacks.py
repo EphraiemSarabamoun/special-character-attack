@@ -6,6 +6,7 @@ from typing import List, Dict, Any
 class UnicodeAttacks:
     """Implements various Unicode-based attack vectors"""
     
+    # Collect the invisible, directional, tagging, and combining characters used by transformations.
     def __init__(self):
         # Zero-width characters
         self.zero_width_chars = {

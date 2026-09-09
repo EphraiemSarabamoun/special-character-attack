@@ -7,6 +7,7 @@ from typing import List, Dict, Any
 class HomoglyphAttacks:
     """Implements homoglyph-based character substitution attacks"""
     
+    # Define lookalike character substitutions and fullwidth/confusable alternatives.
     def __init__(self):
         # Common homoglyph mappings (visually similar characters)
         self.homoglyph_map = {

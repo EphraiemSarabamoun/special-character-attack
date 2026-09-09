@@ -9,6 +9,7 @@ from typing import List, Dict, Any
 class EncodingAttacks:
     """Implements encoding-based obfuscation and steganographic attacks"""
     
+    # Prepare the text encodings, ASCII-art letters, and leetspeak alternatives used by transformations.
     def __init__(self):
         # ASCII art character mappings for key letters
         self.ascii_art_letters = {

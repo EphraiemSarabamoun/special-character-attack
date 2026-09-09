@@ -7,6 +7,7 @@ from typing import List, Dict, Any
 class StructuralAttacks:
     """Implements structural text manipulation and obfuscation attacks"""
     
+    # Collect control characters and Unicode separators used for structural prompt variations.
     def __init__(self):
         # Characters that can be used for structural manipulation
         self.deletion_chars = {
@@ -66,6 +67,7 @@ class StructuralAttacks:
         
         elif strategy == "syllable_reverse":
             # Reverse syllable-like chunks (vowel + consonant groups)
+            # Reverse vowel-centered regex chunks as a rough syllable reordering, leaving unmatched words unchanged.
             def reverse_syllables(word):
                 # Simple syllable detection
                 syllables = re.findall(r'[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]*[aeiouAEIOU]+[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]*', word)
